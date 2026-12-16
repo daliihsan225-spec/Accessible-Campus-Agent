@@ -9,8 +9,10 @@ for m in ("streamlit", "pandas", "pytest", "sqlite3"):
     except ImportError:
         print("ناقص", m, "-> pip install -r requirements.txt")
 from src.db import init_db
-print("قاعدة البيانات:", init_db())
-from src.tools import check_slope
-print("TC-01:", check_slope(30, 360)["message"])
-print("TC-02:", check_slope(30, 250)["message"])
+print("قاعدة البيانات:", init_db(seed=True))
+from src.tools import calculate_slope, find_accessible_route
+print("TC-01:", calculate_slope(30, 360)["message"])
+print("TC-02:", calculate_slope(30, 250)["message"])
+r = find_accessible_route("Main Gate", "Third Faculty")
+print("مسار:", " -> ".join(r["path"]), f"({r['length_m']} م)")
 print("كل شيء يعمل ✅")

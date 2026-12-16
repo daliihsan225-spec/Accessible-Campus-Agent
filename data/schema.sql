@@ -1,7 +1,8 @@
--- مسودة الجداول الخمسة من ملف الدكتورة (البند 4). تُعتمد نهائياً بالاتفاق مع الفريق.
+-- مسودة الجداول (ملف الدكتورة، البند 4) + إحداثيات GPS. تُستبدل بتصميم فاطمة عند وصوله.
 CREATE TABLE IF NOT EXISTS points (
-  point_id INTEGER PRIMARY KEY, name TEXT NOT NULL,
-  kind TEXT CHECK(kind IN ('gate','building','hall','parking')), faculty TEXT);
+  point_id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE,
+  kind TEXT CHECK(kind IN ('gate','building','hall','parking')), faculty TEXT,
+  lat REAL, lon REAL);
 CREATE TABLE IF NOT EXISTS segments (
   segment_id INTEGER PRIMARY KEY,
   from_point INTEGER NOT NULL REFERENCES points(point_id),
